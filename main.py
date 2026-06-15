@@ -1,6 +1,6 @@
 """Calculadora de Custo em Nuvem — CloudNova Labs."""
 
-from src.calculator import calcular_custo_total, formatar_relatorio
+from src.calculator import calcular_custo, formatar_relatorio
 from src.models import RecursoNuvem
 
 
@@ -11,8 +11,8 @@ def main() -> None:
         RecursoNuvem("Transferência de dados", "rede", 100, 0.09),
     ]
 
-    total = calcular_custo_total(recursos)
-    print(formatar_relatorio(recursos, total))
+    estimativa = calcular_custo(recursos, desconto=15.0)
+    print(formatar_relatorio(estimativa))
 
 
 if __name__ == "__main__":

@@ -15,3 +15,23 @@ class RecursoNuvem:
     @property
     def custo_mensal(self) -> float:
         return self.quantidade * self.preco_unitario
+
+
+@dataclass
+class EstimativaCusto:
+    """Resultado consolidado da estimativa de custo."""
+
+    recursos: list[RecursoNuvem]
+    desconto_percentual: float = 0.0
+
+    @property
+    def subtotal(self) -> float:
+        return sum(r.custo_mensal for r in self.recursos)
+
+    @property
+    def desconto(self) -> float:
+        return self.subtotal * (self.desconto_percentual / 100)
+
+    @property
+    def total(self) -> float:
+        return self.subtotal - self.desconto
